@@ -4,15 +4,15 @@ import numpy as np
 EPS = np.finfo(float).eps
 
 
-def f(x: np.ndarray | float) -> np.ndarray | float:
+def f_sin(x: np.ndarray | float) -> np.ndarray | float:
     return np.sin(x)
 
 
-def fprime_exact(x0: float) -> float:
+def fprime_exact_sin(x0: float) -> float:
     return math.cos(x0)
 
 
-def integral_exact(a: float, b: float) -> float:
+def integral_exact_sin(a: float, b: float) -> float:
     return -math.cos(b) + math.cos(a)
 
 
@@ -21,50 +21,50 @@ def make_h_values(h_min: float, h_max: float, num_points: int) -> np.ndarray:
     return np.logspace(math.log10(h_max), math.log10(h_min), num=num_points)
 
 
-def diff_forward(x0: float, h_values: np.ndarray) -> np.ndarray:
+def diff_forward(func, x0: float, h_values: np.ndarray) -> np.ndarray:
     x0 = float(x0)
-    return (f(x0 + h_values) - f(x0)) / h_values
+    return (func(x0 + h_values) - func(x0)) / h_values
 
 
-def diff_backward(x0: float, h_values: np.ndarray) -> np.ndarray:
+def diff_backward(func, x0: float, h_values: np.ndarray) -> np.ndarray:
     x0 = float(x0)
-    return (f(x0) - f(x0 - h_values)) / h_values
+    return (func(x0) - func(x0 - h_values)) / h_values
 
 
-def diff_central(x0: float, h_values: np.ndarray) -> np.ndarray:
+def diff_central(func, x0: float, h_values: np.ndarray) -> np.ndarray:
     x0 = float(x0)
-    return (f(x0 + h_values) - f(x0 - h_values)) / (2.0 * h_values)
+    return (func(x0 + h_values) - func(x0 - h_values)) / (2.0 * h_values)
 
 
-def trap_rule(a: float, b: float, N: int) -> float:
+def trap_rule(func, a: float, b: float, N: int) -> float:
     h = (b - a) / N
     x = np.linspace(a, b, N + 1)
-    y = f(x)
+    y = func(x)
     return h * (0.5 * y[0] + y[1:-1].sum() + 0.5 * y[-1])
 
 
-def simpson_13(a: float, b: float, N: int) -> float:
+def simpson_13(func, a: float, b: float, N: int) -> float:
     h = (b - a) / N
     x = np.linspace(a, b, N + 1)
-    y = f(x)
+    y = func(x)
     S = y[0] + y[-1] + 4.0 * y[1:-1:2].sum() + 2.0 * y[2:-2:2].sum()
     return h * S / 3.0
 
 
-def simpson_38(a: float, b: float, N: int) -> float:
+def simpson_38(func, a: float, b: float, N: int) -> float:
     h = (b - a) / N
     x = np.linspace(a, b, N + 1)
-    y = f(x)
+    y = func(x)
     S = y[0] + y[-1]
     S += 3.0 * (y[1:-1:3].sum() + y[2:-1:3].sum())
     S += 2.0 * y[3:-3:3].sum()
     return 3.0 * h * S / 8.0
 
 
-def boole_rule(a: float, b: float, N: int) -> float:
+def boole_rule(func, a: float, b: float, N: int) -> float:
     h = (b - a) / N
     x = np.linspace(a, b, N + 1)
-    y = f(x)
+    y = func(x)
     total = 0.0
     for i in range(0, N, 4):
         y0, y1, y2, y3, y4 = y[i:i+5]
@@ -72,10 +72,10 @@ def boole_rule(a: float, b: float, N: int) -> float:
     return 2.0 * h * total / 45.0
 
 
-def weddle_rule(a: float, b: float, N: int) -> float:
+def weddle_rule(func, a: float, b: float, N: int) -> float:
     h = (b - a) / N
     x = np.linspace(a, b, N + 1)
-    y = f(x)
+    y = func(x)
     total = 0.0
     for i in range(0, N, 6):
         y0, y1, y2, y3, y4, y5, y6 = y[i:i+7]

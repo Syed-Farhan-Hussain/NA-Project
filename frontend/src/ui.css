@@ -1,0 +1,75 @@
+:root {
+  --bg: #0f1115;
+  --card: #1a1f2b;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #2563eb;
+  --danger: #ef4444;
+  --ring: #334155;
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.title {
+  text-align: center;
+  margin: 16px 0 20px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+select, input, button {
+  background: #111827;
+  color: var(--text);
+  border: 1px solid var(--ring);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+input::placeholder { color: var(--muted); }
+
+button {
+  background: var(--accent);
+  border-color: transparent;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--ring);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+}
+
+.error-banner {
+  background: var(--danger);
+  color: white;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
